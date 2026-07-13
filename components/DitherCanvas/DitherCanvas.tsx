@@ -273,7 +273,9 @@ export default function DitherCanvas() {
   }
 
   useEffect(() => {
-    loadImageFromUrl("https://assets.lummi.ai/assets/QmRpg5BjMY162H3WBSpQ5oQeuLfDNTTTxcZ6fvYK3NPqYy?auto=format&w=1500");
+    loadImageFromUrl(
+      "https://assets.lummi.ai/assets/QmRpg5BjMY162H3WBSpQ5oQeuLfDNTTTxcZ6fvYK3NPqYy?auto=format&w=1500",
+    );
   }, []);
 
   useEffect(() => {
@@ -645,7 +647,6 @@ export default function DitherCanvas() {
         ctx.restore();
       }
     }
-
   }
 
   function drawShape(
@@ -674,12 +675,15 @@ export default function DitherCanvas() {
         ctx.translate(-svgData.viewBox.x, -svgData.viewBox.y);
 
         if (paramsLocal.renderMode !== "stroke") ctx.fill(svgData.path);
-        if (paramsLocal.strokeEnabled && paramsLocal.renderMode !== "fill") ctx.stroke(svgData.path);
+        if (paramsLocal.strokeEnabled && paramsLocal.renderMode !== "fill")
+          ctx.stroke(svgData.path);
 
         ctx.restore();
       } else {
-        if (paramsLocal.renderMode !== "stroke") ctx.fillRect(-r, -r, size, size);
-        if (paramsLocal.strokeEnabled && paramsLocal.renderMode !== "fill") ctx.strokeRect(-r, -r, size, size);
+        if (paramsLocal.renderMode !== "stroke")
+          ctx.fillRect(-r, -r, size, size);
+        if (paramsLocal.strokeEnabled && paramsLocal.renderMode !== "fill")
+          ctx.strokeRect(-r, -r, size, size);
       }
 
       return;
@@ -726,7 +730,6 @@ export default function DitherCanvas() {
 
       case "cross": {
         const w = r / 3;
-
 
         ctx.rect(x - w, y - r, w * 2, size);
 
@@ -929,7 +932,14 @@ export default function DitherCanvas() {
         const topY = y - r * 0.2;
         ctx.moveTo(x, topY + r * 0.6);
         ctx.bezierCurveTo(x + r, topY - r * 0.4, x + r * 0.9, y + r, x, y + r);
-        ctx.bezierCurveTo(x - r * 0.9, y + r, x - r, topY - r * 0.4, x, topY + r * 0.6);
+        ctx.bezierCurveTo(
+          x - r * 0.9,
+          y + r,
+          x - r,
+          topY - r * 0.4,
+          x,
+          topY + r * 0.6,
+        );
         ctx.closePath();
         break;
       }
@@ -954,7 +964,8 @@ export default function DitherCanvas() {
       else ctx.fill();
     }
 
-    if (paramsLocal.strokeEnabled && paramsLocal.renderMode !== "fill") ctx.stroke();
+    if (paramsLocal.strokeEnabled && paramsLocal.renderMode !== "fill")
+      ctx.stroke();
   }
 
   function polygon(
@@ -1063,7 +1074,10 @@ export default function DitherCanvas() {
     showNotice("PNG exported");
   }
 
-  function getSVGString(canvas: HTMLCanvasElement, options?: { includeBackground?: boolean }) {
+  function getSVGString(
+    canvas: HTMLCanvasElement,
+    options?: { includeBackground?: boolean },
+  ) {
     const width = canvas.width;
     const height = canvas.height;
     const ctx = canvas.getContext("2d");
@@ -1073,12 +1087,16 @@ export default function DitherCanvas() {
     const pixels = ctx.getImageData(0, 0, width, height).data;
     const step = params.cellSize;
     const mono = hexRGB(params.monoColor);
-    const contrast = (259 * (params.contrast + 255)) / (255 * (259 - params.contrast));
+    const contrast =
+      (259 * (params.contrast + 255)) / (255 * (259 - params.contrast));
     const elements: string[] = [];
 
-    const includeBackground = options?.includeBackground !== false && !params.transparentBackground;
+    const includeBackground =
+      options?.includeBackground !== false && !params.transparentBackground;
     if (includeBackground) {
-      elements.push(`<rect width="${width}" height="${height}" fill="${params.bgColor}" />`);
+      elements.push(
+        `<rect width="${width}" height="${height}" fill="${params.bgColor}" />`,
+      );
     }
 
     for (let y = 0; y < height; y += step) {
@@ -1283,7 +1301,8 @@ export default function DitherCanvas() {
     paramsLocal: Params,
   ): string {
     const r = size / 2;
-    const fillAttr = paramsLocal.renderMode === "stroke" ? `fill="none"` : `fill="${fill}"`;
+    const fillAttr =
+      paramsLocal.renderMode === "stroke" ? `fill="none"` : `fill="${fill}"`;
     const strokeAttr = paramsLocal.strokeEnabled
       ? `stroke="${paramsLocal.strokeColor}" stroke-width="${paramsLocal.strokeWidth}"`
       : "";
@@ -1296,7 +1315,8 @@ export default function DitherCanvas() {
           return `<rect x="${-r}" y="${-r}" width="${size}" height="${size}" ${attr} />`;
         }
 
-        const customScale = size / Math.max(svgData.viewBox.w, svgData.viewBox.h);
+        const customScale =
+          size / Math.max(svgData.viewBox.w, svgData.viewBox.h);
         const dx = -svgData.viewBox.x - svgData.viewBox.w / 2;
         const dy = -svgData.viewBox.y - svgData.viewBox.h / 2;
 
@@ -1524,7 +1544,10 @@ export default function DitherCanvas() {
       try {
         await navigator.clipboard.writeText(svg);
       } catch (fallbackError) {
-        console.error("Unable to fall back to plain-text clipboard copy:", fallbackError);
+        console.error(
+          "Unable to fall back to plain-text clipboard copy:",
+          fallbackError,
+        );
         showNotice("Copy failed");
       }
     }
@@ -1532,6 +1555,12 @@ export default function DitherCanvas() {
 
   return (
     <div className="dither-container">
+      <header className="dither-header">
+        <div className="brand-copy">
+          <h1>Magic Pixels</h1>
+        </div>
+      </header>
+
       <canvas ref={canvasRef} />
 
       <input
@@ -1687,7 +1716,9 @@ export default function DitherCanvas() {
           <input
             type="checkbox"
             checked={params.transparentBackground}
-            onChange={(e) => setParam("transparentBackground", e.target.checked)}
+            onChange={(e) =>
+              setParam("transparentBackground", e.target.checked)
+            }
           />
         </label>
 
